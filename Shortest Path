@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>City Distance Finder</title>
+
+<style>
+body{
+font-family: Arial;
+background:#f2f2f2;
+text-align:center;
+}
+
+.container{
+background:white;
+padding:30px;
+width:400px;
+margin:auto;
+margin-top:100px;
+border-radius:10px;
+box-shadow:0 0 10px gray;
+}
+
+select,button{
+padding:10px;
+margin:10px;
+width:80%;
+}
+
+button{
+background:#007BFF;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#result{
+margin-top:20px;
+font-size:18px;
+font-weight:bold;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>City Route Finder</h2>
+
+<select id="source">
+<option value="0">Chennai</option>
+<option value="1">Bangalore</option>
+<option value="2">Hyderabad</option>
+<option value="3">Mumbai</option>
+</select>
+
+<select id="destination">
+<option value="0">Chennai</option>
+<option value="1">Bangalore</option>
+<option value="2">Hyderabad</option>
+<option value="3">Mumbai</option>
+</select>
+
+<button onclick="findRoute()">Find Shortest Distance</button>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+
+const INF = 9999;
+
+let cities = ["Chennai","Bangalore","Hyderabad","Mumbai"];
+
+let graph = [
+[0,350,INF,1330],
+[INF,0,570,INF],
+[INF,INF,0,710],
+[INF,INF,INF,0]
+];
+
+function floydWarshall(){
+
+let dist = JSON.parse(JSON.stringify(graph));
+let n = dist.length;
+
+for(let k=0;k<n;k++){
+ for(let i=0;i<n;i++){
+  for(let j=0;j<n;j++){
+
+   if(dist[i][j] > dist[i][k] + dist[k][j]){
+   dist[i][j] = dist[i][k] + dist[k][j];
+   }
+
+  }
+ }
+}
+
+return dist;
+
+}
+
+function findRoute(){
+
+let s = document.getElementById("source").value;
+let d = document.getElementById("destination").value;
+
+let result = floydWarshall();
+
+let distance = result[s][d];
+
+if(distance >= INF)
+{
+document.getElementById("result").innerHTML="No Route Available";
+}
+else
+{
+document.getElementById("result").innerHTML=
+"Shortest Distance: " + distance + " km";
+}
+
+}
+
+</script>
+
+</body>
+</html>
